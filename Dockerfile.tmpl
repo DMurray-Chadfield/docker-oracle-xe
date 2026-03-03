@@ -1,16 +1,10 @@
 FROM oraclelinux:8
-LABEL maintainer="Philip Harries"
+LABEL maintainer="Dan MC"
 
 ARG DB_ZIP=LINUX.X64_193000_db_home.zip
-ARG ORACLE_SID=ORCLCDB
-ARG ORACLE_PDB=ORCLPDB1
-ARG ORACLE_PASSWORD=oracle
 ENV DB_ZIP=${DB_ZIP} \
     ORACLE_BASE=/opt/oracle \
     ORACLE_HOME=/opt/oracle/product/19c/dbhome_1 \
-    ORACLE_SID=${ORACLE_SID} \
-    ORACLE_PDB=${ORACLE_PDB} \
-    ORACLE_PASSWORD=${ORACLE_PASSWORD} \
     PATH=/opt/oracle/product/19c/dbhome_1/bin:$PATH
 
 COPY ${DB_ZIP} /opt/install/${DB_ZIP}
@@ -22,5 +16,3 @@ RUN chmod 755 /in-container-build-1.sh /in-container-build-2.sh /in-container-bu
     /in-container-build-1.sh && \
     /in-container-build-2.sh && \
     /in-container-build-3.sh
-
-EXPOSE 1521 5500

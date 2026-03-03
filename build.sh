@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-IMAGE_NAME="${IMAGE_NAME:-philipharries/oracle-19c}"
+IMAGE_NAME="${IMAGE_NAME:-danmc/oracle-19c}"
 DB_ZIP="${DB_ZIP:-LINUX.X64_193000_db_home.zip}"
 
 if [[ ! -f "${DB_ZIP}" ]]; then
@@ -12,9 +12,6 @@ fi
 
 docker build \
   --build-arg DB_ZIP="${DB_ZIP}" \
-  --build-arg ORACLE_SID="${ORACLE_SID:-ORCLCDB}" \
-  --build-arg ORACLE_PDB="${ORACLE_PDB:-ORCLPDB1}" \
-  --build-arg ORACLE_PASSWORD="${ORACLE_PASSWORD:-oracle}" \
   -f Dockerfile.tmpl \
   -t "${IMAGE_NAME}" \
   .

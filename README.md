@@ -24,22 +24,13 @@ Optional overrides:
 IMAGE_NAME=my-oracle-19c DB_ZIP=LINUX.X64_193000_db_home.zip ./build.sh
 ```
 
-You can also override DB identity and password at build time:
-
-```bash
-ORACLE_SID=ORCLCDB ORACLE_PDB=ORCLPDB1 ORACLE_PASSWORD=secret123 ./build.sh
-```
-
 This produces an image with:
 
 - Oracle Database 19c software installed
-- listener configured
-- a pre-created CDB (`ORCLCDB`) and PDB (`ORCLPDB1`)
-
-Default DB password for SYS/SYSTEM/PDBADMIN is `oracle` during build.
+- environment configured for `oracle` user shell access
 
 ## Notes
 
 - The container image does not start the database automatically.
-- This repo only automates image build and initial database creation.
+- Runtime database setup (SID, PDB, listener, ports) is intentionally left to the runtime entrypoint/startup logic.
 - Use according to Oracle licensing terms.
