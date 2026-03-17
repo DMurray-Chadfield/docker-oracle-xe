@@ -1,23 +1,36 @@
 # docker-oracle-xe
 
-Docker Container for Oracle XE
+Docker image build for Oracle Database 19c.
 
 ## Requirements
 
-Building this container requires that a version of the oracle xe rpm be present in the build directory.  The current latest version is ```oracle-xe-11.2.0-1.0.x86_64.rpm``` - but it should be possible to substitute this with another version, provided that the Dockerfile is updated accordingly.
+You must download the Oracle Database 19c Linux x86-64 db home zip from Oracle and place it in this directory.
 
-At time of writing, the oracle xe rpm can be found here:  http://www.oracle.com/technetwork/database/database-technologies/express-edition/downloads/index.html
+Default expected filename:
 
-Python is also required to be present on the build system.
+`LINUX.X64_193000_db_home.zip`
 
-## How to build the docker image from this repo
+You can use another filename by setting `DB_ZIP` when running the build script.
 
-Ensure that you have the oracle xe rpm present.  Python will be used to start a temporary http server in your build directory, and the docker build process will pull the install file into the container from here.
+## Build
 
 ```bash
 ./build.sh
 ```
 
-This should create a docker container with oracle xe deployed and configured within it.  It does *not* start oracle-xe.  The suggestion is that this container should be used as the basis for your own oracle xe container implementation.
+Optional overrides:
 
+```bash
+IMAGE_NAME=my-oracle-19c DB_ZIP=LINUX.X64_193000_db_home.zip ./build.sh
+```
 
+This produces an image with:
+
+- Oracle Database 19c software installed
+- environment configured for `oracle` user shell access
+
+## Notes
+
+- The container image does not start the database automatically.
+- Runtime database setup (SID, PDB, listener, ports) is intentionally left to the runtime entrypoint/startup logic.
+- Use according to Oracle licensing terms.
